@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub: Let's build from here · GitHub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
+            background: #0d1117;
+            color: #e6edf3;
+            line-height: 1.5;
+        }
+
+        /* Header */
+        header {
+            background: #010409;
+            border-bottom: 1px solid #30363d;
+            padding: 16px 32px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 32px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #e6edf3;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #7d8590;
+        }
+
+        .search-bar {
+            background: #010409;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 5px 12px;
+            color: #e6edf3;
+            width: 300px;
+            font-size: 14px;
+        }
+
+        .search-bar:focus {
+            outline: none;
+            border-color: #1f6feb;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #30363d;
+        }
+
+        .btn-signin {
+            background: transparent;
+            color: #e6edf3;
+        }
+
+        .btn-signin:hover {
+            background: #30363d;
+        }
+
+        .btn-signup {
+            background: #fff;
+            color: #0d1117;
+            border: 1px solid #fff;
+        }
+
+        .btn-signup:hover {
+            background: #f0f0f0;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 32px;
+            background: linear-gradient(180deg, #0d1117 0%, #161b22 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(56, 139, 253, 0.1) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            background: linear-gradient(to right, #7ee787, #58a6ff, #d2a8ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #7d8590;
+            margin-bottom: 32px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 32px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(180deg, #54d18c 0%, #3fb950 100%);
+            color: #0d1117;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(180deg, #6ae39e 0%, #54d18c 100%);
+        }
+
+        .email-input {
+            padding: 12px 16px;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            background: #0d1117;
+            color: #e6edf3;
+            font-size: 16px;
+            width: 300px;
+        }
+
+        .email-input:focus {
+            outline: none;
+            border-color: #1f6feb;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 32px;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin-top: 48px;
+        }
+
+        .feature-card {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 32px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            border-color: #58a6ff;
+        }
+
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #e6edf3;
+        }
+
+        .feature-card p {
+            color: #7d8590;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 60px 32px;
+            background: #161b22;
+            border-top: 1px solid #30363d;
+            border-bottom: 1px solid #30363d;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 48px;
+            max-width: 1280px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-item h2 {
+            font-size: 48px;
+            color: #58a6ff;
+            margin-bottom: 8px;
+        }
+
+        .stat-item p {
+            color: #7d8590;
+            font-size: 16px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 48px 32px;
+            background: #010409;
+            border-top: 1px solid #30363d;
+        }
+
+        .footer-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+        }
+
+        .footer-section h4 {
+            color: #e6edf3;
+            margin-bottom: 16px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: #7d8590;
+            text-decoration: none;
+            font-size: 12px;
+            line-height: 2;
+            transition: color 0.2s;
+        }
+
+        .footer-section a:hover {
+            color: #58a6ff;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid #30363d;
+            color: #7d8590;
+            font-size: 12px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .search-bar {
+                width: 200px;
+            }
+
+            .email-input {
+                width: 250px;
+            }
+
+            .cta-group {
+                flex-direction: column;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div style="display: flex; align-items: center; gap: 24px;">
+                <a href="#" class="logo">
+                    <svg height="32" viewBox="0 0 16 16" version="1.1" width="32" fill="currentColor">
+                        <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+                    </svg>
+                </a>
+                <input type="text" class="search-bar" placeholder="Search or jump to...">
+            </div>
+            <ul class="nav-links">
+                <li><a href="#">Product</a></li>
+                <li><a href="#">Solutions</a></li>
+                <li><a href="#">Open Source</a></li>
+                <li><a href="#">Pricing</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <a href="#" class="btn btn-signin">Sign in</a>
+                <a href="#" class="btn btn-signup">Sign up</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Let's build from here</h1>
+            <p>The world's leading AI-powered developer platform. Build, scale, and deliver secure software together.</p>
+            <div class="cta-group">
+                <input type="email" class="email-input" placeholder="Email address">
+                <button class="btn-primary">Sign up for GitHub</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h2>100M+</h2>
+                <p>Developers</p>
+            </div>
+            <div class="stat-item">
+                <h2>330M+</h2>
+                <p>Repositories</p>
+            </div>
+            <div class="stat-item">
+                <h2>4M+</h2>
+                <p>Organizations</p>
+            </div>
+            <div class="stat-item">
+                <h2>90%</h2>
+                <p>Fortune 100</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div style="text-align: center; margin-bottom: 48px;">
+            <h2 style="font-size: 40px; margin-bottom: 16px;">Productivity</h2>
+            <p style="color: #7d8590; font-size: 18px;">Accelerate high-quality software development</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>GitHub Copilot</h3>
+                <p>Write better code with AI. GitHub Copilot uses generative AI to offer autocomplete-style suggestions as you code.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Actions</h3>
+                <p>Automate your workflow from idea to production. Build, test, and deploy your code right from GitHub with custom CI/CD workflows.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Security</h3>
+                <p>Keep your code secure. Find and fix vulnerabilities with code scanning, secret scanning, and dependency review.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Codespaces</h3>
+                <p>Instant dev environments. Get the full Visual Studio Code experience without leaving GitHub.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👥</div>
+                <h3>Discussions</h3>
+                <p>Collaborate outside of code. Use GitHub Discussions to ask questions, share ideas, and engage with your community.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📦</div>
+                <h3>Packages</h3>
+                <p>Host and manage packages. Publish public or private packages next to your code in one place.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="#">Features</a></li>
+                    <li><a href="#">Security</a></li>
+                    <li><a href="#">Team</a></li>
+                    <li><a href="#">Enterprise</a></li>
+                    <li><a href="#">Customer stories</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">Resources</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="#">Developer API</a></li>
+                    <li><a href="#">Partners</a></li>
+                    <li><a href="#">Electron</a></li>
+                    <li><a href="#">GitHub Desktop</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Docs</a></li>
+                    <li><a href="#">Community Forum</a></li>
+                    <li><a href="#">Professional Services</a></li>
+                    <li><a href="#">Skills</a></li>
+                    <li><a href="#">Status</a></li>
+                    <li><a href="#">Contact GitHub</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Inclusion</a></li>
+                    <li><a href="#">Social Impact</a></li>
+                    <li><a href="#">Shop</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 GitHub, Inc. Terms Privacy Security Status Docs Contact</p>
+        </div>
+    </footer>
+
+    <script>
+        // Add smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Add hover effects to feature cards
+        const featureCards = document.querySelectorAll('.feature-card');
+        featureCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.boxShadow = '0 0 20px rgba(88, 166, 255, 0.3)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.boxShadow = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
